@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creator-studio"
+version = "0.1.0"
+description = "本地优先的 AI 自媒体视频制作工作台"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+creator-studio = "app.cli:main"
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
