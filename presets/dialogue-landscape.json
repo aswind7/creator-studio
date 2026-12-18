@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "template": "dialogue_landscape",
+  "duration_mode": "audio",
+  "video": {"width": 1280, "height": 720, "fps": 30, "background_start": 10},
+  "audio": {"sample_rate": 22050, "gap_ms": 300, "tail_ms": 1000, "provider": "import"},
+  "subtitle": {"font": "zh_bold", "size": 84, "stroke": 7, "center_y": 0.86, "margin_x": 48},
+  "music": {"intro_duration_s": 5, "intro_gain": 0.70, "main_gain": 0.25},
+  "description": {"en": "Character-led horizontal dialogue", "zh-CN": "横屏双人角色对话"}
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creator-studio.local/schemas/dialogue-line.schema.json",
+  "title": "Dialogue Line",
+  "type": "object",
+  "required": ["id", "speaker", "text", "caption_segments"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "section": {"enum": ["hook", "discussion", "evidence", "depth", "ending"]},
+    "speaker": {"type": "string", "minLength": 1},
+    "text": {"type": "string", "minLength": 1},
+    "emo_text": {"type": "string"},
+    "emo_weight": {"type": "number", "minimum": 0, "maximum": 1},
+    "pose": {"type": "string"},
+    "listener_pose": {"type": "string"},
+    "caption_segments": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "kind": {"enum": ["example", "opinion", "fact", "narration"]},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "audio_asset": {"type": ["string", "null"]},
+    "parent_ids": {"type": "array", "items": {"type": "string"}}
+  }, "additionalProperties": true
+}

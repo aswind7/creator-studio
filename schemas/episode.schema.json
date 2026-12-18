@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creator-studio.local/schemas/episode.schema.json",
+  "title": "Creator Studio Episode",
+  "type": "object",
+  "required": ["schema_version", "episode_id", "revision", "title", "template", "video", "audio", "cast"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "episode_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "title": {"type": "string", "minLength": 1},
+    "audience": {"type": "string"},
+    "template": {"enum": ["dialogue_landscape", "narration_portrait"]},
+    "duration_mode": {"enum": ["audio", "fixed"]},
+    "target_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "video": {"$ref": "#/$defs/video"},
+    "audio": {"$ref": "#/$defs/audio"},
+    "cast": {"type": "array", "items": {"$ref": "#/$defs/castMember"}},
+    "music": {"type": ["object", "null"]},
+    "platforms": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "video": {
+      "type": "object", "required": ["width", "height", "fps"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 2, "multipleOf": 2},
+        "height": {"type": "integer", "minimum": 2, "multipleOf": 2},
+        "fps": {"type": "integer", "minimum": 1},
+        "background_start": {"type": "number", "minimum": 0}
+      }, "additionalProperties": false
+    },
+    "audio": {
+      "type": "object", "required": ["sample_rate", "gap_ms", "tail_ms", "provider"],
+      "properties": {
+        "sample_rate": {"type": "integer", "minimum": 8000},
+        "gap_ms": {"type": "integer", "minimum": 0},
+        "tail_ms": {"type": "integer", "minimum": 0},
+        "provider": {"enum": ["import", "indextts2", "edge_tts", "recording"]}
+      }, "additionalProperties": false
+    },
+    "castMember": {
+      "type": "object", "required": ["name", "pack", "glow"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "pack": {"type": "string", "minLength": 1},
+        "voice": {"type": ["string", "null"]},
+        "speed": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
+        "glow": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "top": {"type": "number", "minimum": 0, "maximum": 1}
+      }, "additionalProperties": false
+    }
+  }, "additionalProperties": true
+}

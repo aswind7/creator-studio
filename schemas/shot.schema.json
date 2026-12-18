@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creator-studio.local/schemas/shot.schema.json",
+  "title": "Shot Cue",
+  "type": "object",
+  "required": ["id", "type", "asset"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "at_line": {"type": "string"},
+    "at_frame": {"type": "integer", "minimum": 0},
+    "type": {"enum": ["video", "image", "graphic"]},
+    "asset": {"type": "string"},
+    "template": {"type": "string"},
+    "in_s": {"type": "number", "minimum": 0},
+    "show_cast": {"type": "boolean"},
+    "source_gain": {"type": "number", "minimum": 0, "maximum": 2},
+    "params": {"type": "object"}
+  }, "oneOf": [{"required": ["at_line"]}, {"required": ["at_frame"]}],
+  "additionalProperties": true
+}

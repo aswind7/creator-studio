@@ -1,155 +1,141 @@
 <div align="center">
 
-# ✦ Creator Studio
+# Creator Studio
 
-### 把一个选题，变成一条经过你审过的作品。
+**A local-first production workspace for creator-led video.**
 
-**本地优先 · 人来把关 · 从脚本到成片**
+Pitch → script → voice → visuals → review → publish
 
-![阶段](https://img.shields.io/badge/阶段-M0–M2%20基础已完成-3a806e?style=flat-square)
-![平台](https://img.shields.io/badge/面向-抖音%20%7C%20B站%20%7C%20小红书-c43e63?style=flat-square)
+[English](README.md) · [简体中文](README.zh-CN.md)
+
+![Stage](https://img.shields.io/badge/stage-M0%E2%80%93M2%20core-327b69?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)
-![License](https://img.shields.io/badge/默认数据位置-你的电脑-3a806e?style=flat-square)
+![Execution](https://img.shields.io/badge/execution-local--first-64748b?style=flat-square)
 
 </div>
 
 ---
 
-Creator Studio 是一款面向独立创作者的本地视频制作工作台。它把选题、查证、逐句脚本、角色配音、素材编排、字幕、封面与发布准备串成一条可回看、可修改、可续做的流程。
+Creator Studio helps independent creators turn a researched idea into a reviewed, reusable video project. Scripts, line-level voice tracks, assets, timings, edits and delivery files stay organized by episode.
 
-它从真实制作经验出发，支持两类节目：**人物对谈**，以及**实拍与图解科普**。AI 帮忙起草、配音和整理素材，人负责观点、事实核对、审美判断和发布。
+The product is built around two formats: **character-led dialogue** and **portrait documentary with explanatory graphics**. AI can assist with drafts and production tasks. The creator remains responsible for the point of view, factual review, asset rights and final release.
 
-> 当前开发进度：M0–M2 的数据、素材登记和离线音频时间轴核心已完成。M3–M6 的目标是一条真正可复现的九分钟级双人对话成片，包含角色配音、字幕、背景画面、音乐、封面和发布文件。视频渲染和完整制作界面仍在开发中。
+> **Development status** — M0–M2 provide project validation, asset registration and offline WAV/timeline generation. The renderer, voice-model adapter and creator UI are not implemented yet. M3–M6 are explicitly scoped to deliver a reproducible, approximately nine-minute Sun Wukong and Zhu Bajie episode.
 
-## 一眼看懂
+## Production at a glance
 
 ```mermaid
 flowchart LR
-    A[选题与资料<br/>创作者定方向] --> B[逐句脚本<br/>AI 起草 · 创作者审核]
-    B --> C[角色与声音<br/>姿势 · 情绪 · 逐句配音]
-    B --> D[画面素材<br/>背景 · 案例 · 图解 · 封面]
-    C --> E[时间轴<br/>实际音长 · 字幕 · 镜头]
+    A[Research a tension] --> B[Write line by line]
+    B --> C[Cast, voice and emotion]
+    B --> D[Footage, cards and graphics]
+    C --> E[Audio-led timeline]
     D --> E
-    E --> F[短样片\n先听 · 先看 · 改一处]
-    F --> G[完整成片\n审片 · 质检 · 归档]
-    G --> H[平台交付\n视频 · 字幕 · 封面 · 文案]
+    E --> F[Short review cut]
+    F --> G[Full render and QC]
+    G --> H[Video, captions, cover and copy]
 ```
 
-每一集独立保存，修改一句只重做受影响的部分。配音时长决定对谈版时间轴，实拍科普版按镜头帧数编排。素材来源、稿件版本和制作结果都能回查。
-
-## 能力路线
-
-| 阶段 | 能力 | 状态 |
-|---|---|---|
-| M0 | 环境检查、项目数据模型、体验工程、逐句稿校验 | **已完成** |
-| M1 | 素材登记、只读旧项目扫描、授权与哈希检查、制作计划 | **已完成** |
-| M2 | 标准 WAV 导入、精确音轨拼接、字幕时间轴 | **离线核心已完成** |
-| M3 | 第一条能看的孙悟空、猪八戒短样片：配音、背景、人物姿势、音乐、字幕、MP4 | 待实现 |
-| M4 | 从真实逐句素材重建九分钟完整对话片，支持断点续做和整片审看 | 待实现 |
-| M5 | 成片质检、封面、SRT、章节、平台文案与可搬运交付包 | 待实现 |
-| M6 | 干净目录端到端验收：从本期台词与素材一键复现九分钟正片和全部发布文件 | **目标成片里程碑** |
-| M7 | 第二模板：实拍科普、图解动画、竖屏成片 | 后续扩展 |
-
-### M3–M6 成片交付路线
+## The nine-minute delivery path
 
 ```mermaid
 flowchart TB
-    M3[M3 · 先做短样片] --> A[选 2–3 句真实对话]
-    A --> B[悟空 / 八戒配音与情绪]
-    A --> C[背景 + 角色姿势 + 音乐]
-    B --> D[字幕与真实音长时间轴]
-    C --> E[720p/1080p MP4 渲染]
-    D --> E
-    E --> Q1{人工审片通过?}
-    Q1 -->|修改后重看| M3
-    Q1 -->|通过| M4[M4 · 扩展为完整长片]
-    M4 --> F[45 句逐句配音与可恢复缓存]
-    F --> G[逐句处理、间隔、总音轨与 241 段字幕]
-    G --> H[多段背景 / 人物切换 / 片头与正文音乐]
-    H --> I[约 9 分钟 H.264 + AAC 正片]
-    I --> M5[M5 · 发布前包装]
-    M5 --> J[解码检查 · 声画抽查 · 字幕审阅]
-    J --> K[封面 · SRT · 章节 · 平台文案]
-    K --> M6[M6 · 干净目录复现验收]
-    M6 --> L[交付项目文件夹 + MP4 + 发布素材包]
+    M3[M3 · Short proof] --> A[Dialogue + character poses]
+    A --> B[Voice + music + background]
+    B --> C[Burned captions + MP4 + SRT]
+    C --> R[Human review]
+    R -->|approved| M4[M4 · Full-length render]
+    M4 --> D[45 line-level voice tracks]
+    D --> E[Actual-duration timeline + captions]
+    E --> F[Character changes + background scenes]
+    F --> G[Approximately 9-minute H.264/AAC]
+    G --> M5[M5 · Release package]
+    M5 --> H[Decode check + editorial review]
+    H --> I[Cover + chapters + platform copy]
+    I --> M6[M6 · Clean-project reproduction]
+    M6 --> J[Rebuild the video and delivery folder from episode sources]
 ```
 
-| 阶段 | 必须交付 | 完成判据 |
+| Milestone | Required output | Acceptance gate |
 |---|---|---|
-| M3 | 用本项目孙悟空、猪八戒素材完成 10–30 秒真实样片；对白、背景画面、角色姿势、音乐、字幕烧录；附 SRT 与可复现命令 | 手机外放能分清两人；字幕没有越界或遮挡；画面和音频完整解码；改一条台词只重做相关音频与画面 |
-| M4 | 把真实 45 句完整稿和逐句配音组装成约 9 分钟横屏正片；根据配音实长计算字幕、镜头、音乐；任务中断后能恢复 | 画幅 1280×720、30 fps；对白和视觉顺序与主稿一致；没有缺句、截句或陈旧时间轴；总长和音轨吻合 |
-| M5 | 通过全片检查的 MP4、241 段左右的 SRT、封面、章节、B 站/抖音/小红书文案、来源与署名清单 | 自动报告与人工抽查都留档；未确认素材、私人音色参考不进入发布包；README 或项目索引能找到所有文件 |
-| M6 | 在新建空白输出目录重新生成同等内容的九分钟级正片和交付包 | 一条命令可执行预检、配音盘点、渲染、质检；逐句素材可追溯；所有产物打开可用；与现有样片比对画面、对白、音乐和字幕表现 |
+| M3 · Short proof | 10–30 s Sun Wukong/Zhu Bajie MP4, dialogue, character poses, background, music, burned-in captions and SRT | Speech is intelligible on a phone. Captions are readable and in frame. Audio and video decode. Editing one line reuses unaffected audio. |
+| M4 · Full episode | Approx. 9 min, 1280×720 at 30 fps, H.264/AAC, line-level voice, timing, captions, characters and background | All 45 dialogue lines match the approved script. Durations come from generated audio. No line is silently cut. Interrupted work can resume. |
+| M5 · Publish package | Reviewed MP4, SRT, cover, chapters, platform copy, asset attributions and QC report | Automated media checks pass. A human reviews the beginning, scene changes, long captions, ending and factual claims. Private voice references are excluded. |
+| M6 · Reproducible delivery | Rebuild the same episode in a clean output directory and export a portable project folder | Sources, settings and generated files are traceable. The result opens and plays. No hidden local paths are required. |
 
-**成片参考**　我们已有一条实际完成的《工作累，不工作又慌》，时长 9:09、1280×720、30 fps，包含悟空与八戒对话、45 句配音、241 段字幕、塞尔达漫步背景和两段音乐。它是 M4–M6 的复现目标。当前工作台还不能生成这条片。
+The reference episode is **“Work Is Tiring, but Not Working Makes Me Anxious”**, approximately 9:09, with 45 dialogue lines, 241 subtitle segments, character portraits, background footage and two music beds. It defines the M4–M6 acceptance target. The full master is not included in this repository yet.
 
-README 内先展示从这条正片截取的 8 秒动态预览：
+### Demo preview
 
-[![《工作累，不工作又慌》正片画面预览](assets/demo-full-episode-preview.gif)](assets/demo-full-episode-preview.gif)
+The preview below comes from the short Sun Wukong and Zhu Bajie Minecraft-parkour demo included in this repository. Source and attribution details are in [examples/media/SOURCES.md](examples/media/SOURCES.md).
 
-完整 MP4 约 **213 MB**。GitHub 普通 Git 文件超过 100 MiB 会被拒绝，不应提交进代码仓库。[GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) 单个附件允许低于 2 GiB，适合后续挂整片；README 放预览并链接下载。整片目前**尚未上传**，Release 的发布时机与公开视频授权范围待确认。本仓库现有演示短片和整片不是同一条素材。
+![Sun Wukong and Zhu Bajie demo preview](assets/wukong-bajie-preview.gif)
 
-## 快速体验
+The nine-minute master is about **213 MB**. GitHub blocks regular Git objects larger than 100 MiB, so the master should live as a GitHub Release asset or another explicitly chosen media host, while README keeps a small preview. A single GitHub Release asset may be up to 2 GiB. The master has not been uploaded. See [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) and [release assets](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
 
-需要 Python 3.11 或更新版本。M0 使用 Python 标准库，不必安装 AI 模型或连接外部 API。
+## Current capabilities
+
+| Stage | Capability | Status |
+|---|---|---|
+| M0 | CLI foundation, episode schema checks and safe demo creation | Complete |
+| M1 | Asset registration, SHA-256 inventory, rights status and read-only legacy scan | Complete |
+| M2 | Standard WAV assembly, sample-accurate timing and SRT generation | Offline core complete |
+| M3–M6 | Render, review UI, packaging and nine-minute reproduction | Planned |
+| M7 | Portrait documentary and explanatory graphics template | Later extension |
+
+## Quick start
+
+Requires Python 3.11+. M0–M2 run on the Python standard library. Video encoding and TTS are future integrations.
 
 ```bash
-cd /Users/jesseshao/projects/creator-studio
 python3.11 -m venv .venv
 .venv/bin/python -m app.cli doctor
-.venv/bin/python -m app.cli demo --out ./体验工程
-.venv/bin/python -m app.cli validate --episode ./体验工程
-.venv/bin/python -m app.cli plan --episode ./体验工程
-.venv/bin/python -m app.cli import-preview --source "/path/to/旧项目"
-.venv/bin/python -m app.cli add-asset --episode ./体验工程 --id bg01 --file "/path/to/background.mp4" --type video --rights unknown --origin "本地文件"
-.venv/bin/python -m app.cli audio-build --episode ./体验工程
+.venv/bin/python -m app.cli demo --out ./episode-demo
+.venv/bin/python -m app.cli validate --episode ./episode-demo
+.venv/bin/python -m app.cli plan --episode ./episode-demo
+.venv/bin/python -m app.cli import-preview --source "/path/to/legacy-episode"
+.venv/bin/python -m app.cli add-asset --episode ./episode-demo --id bg01 --file "/path/to/background.mp4" --type video --rights unknown --origin "local import"
 ```
 
-体验工程会写入你指定的空目录，带有孙悟空与猪八戒的演示视频副本。视频仅用于预览，背景片源和署名说明见 [示例素材来源](examples/media/SOURCES.md)。素材登记会复制文件到当前项目、记录哈希和授权状态。`audio-build` 读取稿件中每句的 `audio_asset`，生成 WAV、逐句 manifest、估算字幕 SRT 和统一时间轴。当前要求 22050 Hz、单声道、16-bit PCM WAV。若目标目录已有文件，程序会停止，避免误覆盖。
-
-## 项目结构
-
-```text
-app/                  命令行入口、数据校验、素材扫描与示例工程
-tests/                不依赖真实音频和模型的自动测试
-presets/              横屏对谈、竖屏实拍预设（逐步加入）
-examples/             孙悟空、猪八戒演示视频与来源记录
-IMPLEMENTATION.md     分阶段开发记录
-```
-
-创作者每期项目包括剧本、素材来源、逐句配音、时间轴、样片、成片、封面和复盘。数据采用人可读的 JSON、JSONL、Markdown 与常见媒体格式，不把作品锁进云端服务。
-
-## 设计原则
-
-- **先试听，再渲染。** 先确认人物音色和两句情绪，再做开场样片，最后批量制作。
-- **句子是可复用单元。** 记录角色、情绪、姿势和字幕分段，按文本、音色、模型及处理设置判断缓存是否有效。
-- **时间来自真实媒体。** 先读取配音时长，再计算字幕、镜头和章节，不用剧本预估时间猜成片长度。
-- **来源可核对。** 案例、事实、观点分开标记。未核实的资料、未确认授权的素材不会自动变成“可发布”。
-- **失败可以续做。** 每个任务保留状态和日志。中断后检查文件，再继续缺失的步骤。
-- **本地优先。** 内容与素材留在创作者指定的目录。联网生成、付费 API 和自动发布都需明确启用。
-
-## 技术路线
-
-M0–M2 使用 Python 标准库建立轻量核心。后续采用独立媒体工作进程、FFmpeg/Pillow 与可选 IndexTTS2，网页界面复用同一核心服务。配音模型单独安装，不把大型权重或个人音色参考打包进项目。
-
-参考 [自媒体制作工作台流程与开发实施指南](../Desktop/复刻讲解自媒体/自媒体制作工作台-流程与开发实施指南.md) 的真实案例、数据格式、算法、测试和阶段验收。工作台的方向参考 [cloud-manager](https://github.com/JenkinWoo/cloud-manager) 清楚的功能说明、项目结构和快速上手组织方式，产品内容与实现独立设计。
-
-## 开发与测试
+`audio-build` is available once every line has an `audio_asset` pointing to a registered 22050 Hz, mono, 16-bit PCM WAV.
 
 ```bash
-python3 -m unittest discover -s tests -v
+.venv/bin/python -m app.cli audio-build --episode ./episode-demo
+python3.11 -m unittest discover -s tests -v
 ```
 
-实施记录在 [IMPLEMENTATION.md](IMPLEMENTATION.md)。开始新功能前先检查当前阶段和测试结果。未实现功能必须明确提示，不得返回假成功。
+## Project map
 
-## 隐私与版权
+```text
+app/                    Python CLI and production primitives
+schemas/                Machine-readable JSON Schemas
+docs/                   Bilingual workflow, architecture and media guidance
+presets/                Dialogue and documentary starting configurations
+templates/              Reusable episode and shot-list files
+examples/               Attributed demo footage and starter project
+tests/                  Offline, deterministic checks
+IMPLEMENTATION.md       Verified milestone log
+```
 
-M0 不联网、不调用模型、不收集数据。后续版本默认在本机处理。音色参考、人物图片、音乐、背景视频和引用资料的使用范围由创作者确认；私人参考录音不进入成片或发布包。AI 生成内容与平台声明在发布前由使用者检查。
+## Principles
 
----
+- **Creator-led:** generated drafts are proposals. The creator chooses the point and approves every claim.
+- **Audio is the clock:** captions, scene cuts and chapters follow measured audio, not estimated script length.
+- **Edit by line:** a changed sentence should not invalidate unrelated takes.
+- **Rights are visible:** unknown rights remain unknown. A filename never proves permission.
+- **Local by default:** no account, cloud upload or model call is required for the current core.
+- **Review before release:** technical success and editorial approval are separate states.
 
-<div align="center">
+## Documentation
 
-**让内容的每一步都可修改、可检查、可复用。**
+- [Product workflow](docs/workflow.md)
+- [Architecture and data flow](docs/architecture.md)
+- [Episode and media schemas](docs/content-schema.md)
+- [Media, backgrounds and attribution](docs/media-and-backgrounds.md)
+- [Security and privacy](docs/security-and-privacy.md)
+- [Milestones and acceptance](docs/roadmap.md)
+- [中文使用与开发说明](README.zh-CN.md)
 
-</div>
+## Privacy and rights
+
+The current tree contains source code, documentation, a short attributed demo video and its preview. It does not include personal source recordings, private voice references, model weights, credentials or account data. Earlier commits contain author email metadata and a machine-specific path in a prior README revision. Those remain visible in history until an approved history rewrite. New commits use a GitHub noreply address. Demo-footage attribution is documented in [SOURCES.md](examples/media/SOURCES.md).

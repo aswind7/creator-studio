@@ -1,0 +1,2 @@
+{"id":"L001","section":"hook","speaker":"猪八戒","text":"猴哥，手机没响，我怎么还在等？","emo_text":"自嘲，最后带一点困惑","emo_weight":0.7,"pose":"talk","listener_pose":"think","caption_segments":["猴哥，手机没响，","我怎么还在等？"],"kind":"example","source_ids":[],"audio_asset":null}
+{"id":"L002","section":"discussion","speaker":"孙悟空","text":"你等的是消息，还是一句可以下班了？","emo_text":"先确认，再放慢追问","emo_weight":0.58,"pose":"talk","listener_pose":"idle","caption_segments":["你等的是消息，","还是一句可以下班了？"],"kind":"opinion","source_ids":[],"audio_asset":null}

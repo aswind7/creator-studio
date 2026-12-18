@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "episode_id": "YYYY-MM-DD-topic",
+  "revision": 1,
+  "title": "Episode title",
+  "audience": "Intended audience",
+  "template": "dialogue_landscape",
+  "duration_mode": "audio",
+  "target_seconds": 240,
+  "video": {"width": 1280, "height": 720, "fps": 30, "background_start": 10},
+  "audio": {"sample_rate": 22050, "gap_ms": 300, "tail_ms": 1000, "provider": "import"},
+  "cast": [],
+  "music": null,
+  "platforms": ["Bilibili", "Douyin", "Xiaohongshu"]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "template": "narration_portrait",
+  "duration_mode": "fixed",
+  "target_seconds": 60,
+  "video": {"width": 1080, "height": 1920, "fps": 30, "background_start": 10},
+  "audio": {"sample_rate": 48000, "gap_ms": 0, "tail_ms": 0, "provider": "recording"},
+  "subtitle": {"font": "zh_bold", "size": 58, "stroke": 4, "center_y": 0.84, "margin_x": 70},
+  "description": {"en": "Portrait documentary with timed graphics", "zh-CN": "竖屏实拍与定时图解"}
+}

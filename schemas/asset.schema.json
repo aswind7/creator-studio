@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creator-studio.local/schemas/asset.schema.json",
+  "title": "Media Asset",
+  "type": "object",
+  "required": ["id", "type", "path", "origin", "rights", "sha256"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "type": {"enum": ["video", "audio", "image", "font", "pack", "document"]},
+    "path": {"type": "string"},
+    "origin": {"type": "string"},
+    "source_url": {"type": "string"},
+    "rights": {"enum": ["owned", "licensed", "unknown", "restricted"]},
+    "license_url": {"type": "string"},
+    "attribution": {"type": "string"},
+    "sha256": {"type": ["string", "null"], "pattern": "^[A-Fa-f0-9]{64}$"},
+    "acquired_at": {"type": "string", "format": "date"},
+    "allowed_uses": {"type": "array", "items": {"type": "string"}},
+    "note": {"type": "string"}
+  }, "additionalProperties": true
+}

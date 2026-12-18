@@ -1,0 +1,2 @@
+{"id":"S001","at_line":"L001","type":"video","asset":"background-main","in_s":10,"show_cast":true,"source_gain":0}
+{"id":"S002","at_line":"L002","type":"graphic","asset":"hook-card","show_cast":false,"source_gain":0,"params":{"template":"question-card"}}
