@@ -1,11 +1,14 @@
 import json
+import math
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 
 from app.models import validate_episode
 from app.storage import create_demo
 from app.assets import inventory_assets, plan_episode, import_preview, register_asset
+from app.audio import build_audio_timeline
 
 
 class DemoProjectTests(unittest.TestCase):
@@ -73,6 +76,35 @@ class DemoProjectTests(unittest.TestCase):
             self.assertTrue((episode / row["path"]).is_file())
             self.assertEqual(inventory_assets(episode)[-1]["status"], "ready")
             self.assertEqual(row["sha256"], __import__("hashlib").sha256(source.read_bytes()).hexdigest())
+
+    def test_audio_build_sample_counts_subtitles_and_frames(self):
+        with tempfile.TemporaryDirectory() as temp:
+            episode = Path(temp) / "demo"
+            create_demo(episode)
+            lines_path = episode / "剧本/完整逐句台词.jsonl"
+            lines = [json.loads(line) for line in lines_path.read_text().splitlines()]
+            inventory_path = episode / "素材/清单.jsonl"
+            assets = [json.loads(line) for line in inventory_path.read_text().splitlines()]
+            for i, (frame_count, frequency) in enumerate(((88200, 440), (103635, 660)), 1):
+                name = f"line{i}"
+                source = episode / "素材/录音" / f"{name}.wav"
+                with wave.open(str(source), "wb") as wav:
+                    wav.setnchannels(1)
+                    wav.setsampwidth(2)
+                    wav.setframerate(22050)
+                    frames = b"".join(int(8000 * math.sin(2 * math.pi * frequency * n / 22050)).to_bytes(2, "little", signed=True) for n in range(frame_count))
+                    wav.writeframes(frames)
+                assets.append({"id": name, "type": "audio", "path": f"素材/录音/{name}.wav", "rights": "owned"})
+                lines[i - 1]["audio_asset"] = name
+            inventory_path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in assets))
+            lines_path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in lines))
+            result = build_audio_timeline(episode)
+            self.assertEqual(result["total_samples"], 220500)
+            self.assertEqual(result["total_frames"], 300)
+            self.assertEqual(len(result["captions"]), 4)
+            self.assertAlmostEqual(result["utterances"][1]["start"], 4.3)
+            with wave.open(str(episode / "配音/成片音轨/all.wav"), "rb") as wav:
+                self.assertEqual(wav.getnframes(), 220500)
 
 
 if __name__ == "__main__":

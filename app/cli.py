@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from .assets import import_preview, plan_episode, register_asset
+from .audio import build_audio_timeline
 from .models import validate_episode
 from .storage import create_demo
 
@@ -39,6 +40,8 @@ def main() -> None:
     add_asset.add_argument("--type", choices=("video", "audio", "image", "font", "pack", "document"), required=True)
     add_asset.add_argument("--rights", choices=("owned", "licensed", "unknown"), required=True)
     add_asset.add_argument("--origin", required=True)
+    audio_build = sub.add_parser("audio-build", help="从逐句 WAV 生成总音轨、字幕和时间轴")
+    audio_build.add_argument("--episode", type=Path, required=True)
     args = parser.parse_args()
 
     if args.command == "doctor":
@@ -56,6 +59,10 @@ def main() -> None:
     if args.command == "add-asset":
         row = register_asset(args.episode, args.id, args.file, args.type, args.rights, args.origin)
         print(json.dumps(row, ensure_ascii=False, indent=2))
+        return
+    if args.command == "audio-build":
+        timeline = build_audio_timeline(args.episode)
+        print(f"音轨已生成：{timeline['duration']:.3f} 秒，{timeline['total_frames']} 帧，{len(timeline['utterances'])} 句，{len(timeline['captions'])} 段字幕")
         return
     episode = args.episode.expanduser().resolve()
     errors = validate_episode(episode)

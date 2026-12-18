@@ -6,7 +6,7 @@
 
 **本地优先 · 人来把关 · 从脚本到成片**
 
-![阶段](https://img.shields.io/badge/阶段-M0–M1%20基础与素材-3a806e?style=flat-square)
+![阶段](https://img.shields.io/badge/阶段-M0–M2%20音频核心-3a806e?style=flat-square)
 ![平台](https://img.shields.io/badge/面向-抖音%20%7C%20B站%20%7C%20小红书-c43e63?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/默认数据位置-你的电脑-3a806e?style=flat-square)
@@ -19,7 +19,7 @@ Creator Studio 是一款面向独立创作者的本地视频制作工作台。�
 
 它从真实制作经验出发，支持两类节目：**人物对谈**，以及**实拍与图解科普**。AI 帮忙起草、配音和整理素材，人负责观点、事实核对、审美判断和发布。
 
-> 当前版本已完成 M0–M1。本地命令行可以创建体验工程、校验一期脚本、盘点素材授权和哈希，并只读扫描旧项目。网页编辑、AI 配音、视频渲染、成片包装仍在开发中。
+> 当前版本已完成 M0–M2 离线基础。本地命令行可以创建体验工程、登记素材、拼接标准格式逐句 WAV 并生成时间轴和字幕。网页编辑、IndexTTS2 接入、视频渲染、成片包装仍在开发中。
 
 ## 一眼看懂
 
@@ -36,7 +36,7 @@ Creator Studio 是一款面向独立创作者的本地视频制作工作台。�
 |---|---|---|
 | M0 | 环境检查、项目数据模型、体验工程、逐句稿校验 | **当前** |
 | M1 | 素材登记、只读旧项目扫描、授权与哈希检查、制作计划 | **已完成** |
-| M2 | 音频整理、逐句配音、断点续跑、字幕时间轴 | 规划中 |
+| M2 | 标准 WAV 导入、精确音轨拼接、字幕时间轴 | **离线核心已完成** |
 | M3 | 人物与背景合成、音乐混音、样片与成片 | 规划中 |
 | M4 | 网页工作台、任务进度、审片与导出 | 规划中 |
 | M5 | 封面、平台文案、交付包与制作复盘 | 规划中 |
@@ -55,9 +55,10 @@ python3.11 -m venv .venv
 .venv/bin/python -m app.cli plan --episode ./体验工程
 .venv/bin/python -m app.cli import-preview --source "/path/to/旧项目"
 .venv/bin/python -m app.cli add-asset --episode ./体验工程 --id bg01 --file "/path/to/background.mp4" --type video --rights unknown --origin "本地文件"
+.venv/bin/python -m app.cli audio-build --episode ./体验工程
 ```
 
-体验工程会写入你指定的空目录，带有孙悟空与猪八戒的演示视频副本。视频仅用于预览，背景片源和署名说明见 [示例素材来源](examples/media/SOURCES.md)。素材登记会复制文件到当前项目、记录哈希和授权状态。若目标目录已有文件，程序会停止，避免误覆盖。
+体验工程会写入你指定的空目录，带有孙悟空与猪八戒的演示视频副本。视频仅用于预览，背景片源和署名说明见 [示例素材来源](examples/media/SOURCES.md)。素材登记会复制文件到当前项目、记录哈希和授权状态。`audio-build` 读取稿件中每句的 `audio_asset`，生成 WAV、逐句 manifest、估算字幕 SRT 和统一时间轴。当前要求 22050 Hz、单声道、16-bit PCM WAV。若目标目录已有文件，程序会停止，避免误覆盖。
 
 ## 项目结构
 
